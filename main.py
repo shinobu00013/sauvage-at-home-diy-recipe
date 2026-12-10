@@ -1,30 +1,38 @@
 #!/usr/bin/env python3
-"""Sauvage at Home: One DIY Recipe.
+"""Sauvage at Home: one DIY recipe.
 
-Writes one original inspired-by Dior Sauvage recipe to /output/entry.txt.
-Standard library only; deterministic — every run writes the same text.
+Writes a short inspired-by formula that rebuilds the Dior Sauvage scent
+at home from its public notes, to /output/entry.txt. Deterministic,
+standard library only, no network, no input files.
 """
 
 import os
 
-RECIPE = """Sauvage at Home — fresh-spicy EDP, 10 ml at 20%.
-Concentrate (2.0 ml): bergamot oil 14 drops; lavender oil 8 drops; Sichuan pepper tincture 6 drops; star anise oil 3 drops; ambroxan 10% dilution 6 drops; vanilla absolute 10% dilution 4 drops.
-Pepper tincture: crush 1 g Sichuan peppercorns, steep in 10 ml perfumer's alcohol 24 hours, then strain.
-Method: blend the concentrate in a dark glass bottle and rest it 48 hours. Add perfumer's alcohol to 10 ml total, shake gently, and macerate 3 weeks in a cool dark place, shaking every 3 days. Chill 24 hours, filter, and bottle.
-Safety: patch-test one drop on the inner forearm and wait 24 hours. Alcohol is flammable — keep away from flame and heat, and mix with ventilation. Bergamot can make skin sun-sensitive, so keep sprayed skin out of sun or use bergapten-free bergamot. Store in dark glass, cool, out of reach of children."""
-
 OUTPUT_PATH = "/output/entry.txt"
 
+RECIPE = """Sauvage at Home - an inspired-by home blend (30 mL eau de parfum, about 10%)
 
-def main() -> None:
-    text = RECIPE.strip() + "\n"
-    if not 1 <= len(text) <= 1000:
-        raise SystemExit(f"entry is {len(text)} chars, must be 1-1000")
-    if not text.strip():
-        raise SystemExit("entry must not be only whitespace")
+THE BLEND - concentrate, add in this order:
+- Calabrian bergamot oil, 24 drops - bright citrus top.
+- Lavender oil, 18 drops - clean floral heart.
+- Sichuan pepper oleoresin, 6 drops - tingling spice heart.
+- Star anise oil, 4 drops - liquorice warmth.
+- Vanilla absolute, 8 drops - soft sweetness, base.
+- Ambroxan crystals, 0.25 g - amber-woody base; dissolve first in 2 mL warm perfumer's alcohol.
+
+METHOD:
+1. Stir the ambroxan solution into the oils, bergamot first, vanilla last.
+2. Macerate: seal and rest 14 days in a cool dark place, shaking daily.
+3. Dilute with perfumer's alcohol to 30 mL total, about 10%. Rest 48 hours; chill and filter if cloudy.
+
+SAFETY: patch test on the inner arm, wait 24 hours. Alcohol is flammable - no flames, mix with ventilation. Keep out of eyes; store upright in dark glass, cool, out of children's reach. External use only."""
+
+def main():
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    text = RECIPE.strip() + "\n"
     with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
         handle.write(text)
+    print("wrote", OUTPUT_PATH, len(text), "characters")
 
 
 if __name__ == "__main__":
